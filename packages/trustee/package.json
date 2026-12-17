@@ -1,0 +1,12 @@
+{
+  "name": "@lifeboat/trustee",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "bin": { "lifeboat-trustee": "dist/main.js" },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": ["dist"],
+  "engines": { "node": ">=22.13" },
+  "dependencies": { "@lifeboat/core": "0.1.0" }
+}

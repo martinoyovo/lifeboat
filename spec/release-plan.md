@@ -1,86 +1,126 @@
-# Lifeboat release plan, draft v0.1
+# Lifeboat release plan and escrow protocol, v0.1
 
-Status: working draft that the demo implements. Field names and the API will change as vendors, trustees, repair groups and lawyers review it.
+Status: draft. This is what the code in `packages/` implements. It will change as vendors, trustees, repair groups and lawyers review it.
+
+## Conventions
+
+- **Signatures** are Ed25519 over *canonical JSON*: object keys sorted, no whitespace, `undefined` dropped.
+- **Public keys** are the raw 32 bytes, base64. Every party has a signing key (Ed25519) and an encryption key (X25519).
+- **Sealed boxes**: ephemeral X25519, HKDF-SHA256 (`info = "lifeboat/seal/v1"`, `salt = epk || recipient`), AES-256-GCM with associated data. Shape: `{ "v": 1, "epk", "iv", "ct" }`.
+- **Fingerprints** are the first 16 hex digits of SHA-256 over the raw public key, grouped by four (`76f9:fd59:1ea3:cc84`).
+- **Durations** are whole seconds.
+
+## Bundle
+
+Two layers, both streamed:
+
+1. **LBA1 archive**: `"LBA1"`, a 4-byte big-endian header length, a JSON header `{ "files": [{ path, size, sha256, kind }] }`, then each file’s bytes in header order. Paths are relative, use `/`, and never contain `..`.
+2. **LBE1 encryption**: a 15-byte header (`"LBE1"`, 4-byte chunk size, 7-byte random nonce prefix), then chunks of `chunk_size` plaintext bytes, each AES-256-GCM sealed with nonce `prefix(7) || index(4, big-endian) || last(1)` and the header as associated data. The final chunk has `last = 1`, so dropped or truncated chunks fail to decrypt.
 
 ## Deposit manifest
-
-A vendor signs the manifest with its identity key (Ed25519, over canonical JSON with sorted keys) and files it with the encrypted bundle.
 
 ```jsonc
 {
   "lifeboat": "0.1",
-  "product":  { "vendor": "Kestrel Labs", "name": "Kestrel One", "kind": "Smart thermostat", "models": ["K1"] },
-  "vendor":   { "name": "Kestrel Labs", "public_key": "<PEM>", "fingerprint": "76f9:fd59:1ea3:cc84" },
-
-  // What owners will receive. Paths and hashes are public; contents are not.
+  "product":  { "vendor": "Kestrel Labs", "name": "Kestrel One", "kind": "Smart thermostat" },
+  "vendor":   { "name": "Kestrel Labs", "sign_key": "<base64>", "fingerprint": "ba49:a666:59aa:14c6", "contact": "security@kestrel.example" },
   "contents": [
-    { "path": "server/kestrel-cloud.mjs",          "kind": "server-code", "size": 5717, "sha256": "…" },
-    { "path": "firmware/firmware-signing-key.pem", "kind": "signing-key", "size": 119,  "sha256": "…" }
+    { "path": "firmware/k1.bin",               "size": 3000000, "sha256": "…", "kind": "firmware" },
+    { "path": "keys/firmware-signing-key.pem", "size": 119,     "sha256": "…", "kind": "signing-key" }
   ],
-  "bundle": { "cipher": "AES-256-GCM", "size": 10450, "sha256": "<hash of the ciphertext>" },
-
+  "bundle": { "format": "LBA1+LBE1", "size": 3000245, "sha256": "<sha256 of the ciphertext>" },
   "release_plan": {
-    "heartbeat_every_seconds": 1,      // real deployments: hours
-    "missed_after_seconds": 5,         // real deployments: days
-    "end_of_life_notice": true,        // vendor may trigger the countdown itself
-    "countdown_seconds": 30,           // real deployments: weeks
-    "release_to": "public",            // or "owners"
+    "heartbeat_every_seconds": 86400,
+    "missed_after_seconds": 1209600,
+    "end_of_life_notice": true,
+    "countdown_seconds": 2592000,
+    "release_to": "public",
     "licence": "LIFEBOAT-RELEASE-1.0"
   },
-
   "custody": {
     "scheme": "shamir-gf256",
     "threshold": 3,
     "trustees": [
-      { "id": "A", "name": "Community repair network", "public_key": "<PEM>", "share_x": 1, "share_sha256": "<commitment>" }
+      { "id": "law-clinic", "name": "University law clinic", "sign_key": "…", "enc_key": "…", "share_x": 1, "share_sha256": "…" }
     ]
   },
-  "deposited_at": "2026-12-17T21:59:55Z"
+  "deposited_at": "2026-12-17T22:31:39Z",
+  "supersedes": "<previous deposit id, optional>"
 }
 ```
 
-`share_sha256` lets everyone check, at release time, that each published share is the one the vendor handed out, so a trustee can’t publish garbage and the vendor can’t later claim a share was wrong.
+- The **deposit id** is the first 16 hex digits of SHA-256 over the canonical manifest. Nobody can change a manifest without changing its id.
+- A **share** travels as text, `"<x>-<hex>"`. `share_sha256` is the hash of that text. It lets anyone check a published share without trusting the trustee or the escrow.
+- Each trustee’s share is sent as a sealed box to its `enc_key`, with associated data `lifeboat/share/v1|<bundle sha256>|<trustee id>`.
 
 ## States
 
 ```
-ACTIVE ──(no valid heartbeat for missed_after_seconds)──▶ COUNTDOWN ──(countdown_seconds pass)──▶ RELEASED
-   ▲                                                         │
-   └──────────(valid heartbeat, if triggered by silence)─────┘
-ACTIVE ──(signed end-of-life notice)──▶ COUNTDOWN (heartbeats no longer cancel it)
+AWAITING_BUNDLE → AWAITING_CUSTODY → PROTECTED ⇄ COUNTDOWN → RELEASED
+                                          └──────────────→ SUPERSEDED
 ```
 
-Every transition is appended to a hash-chained transparency log: `hash = sha256(prev_hash + canonical({seq, at, type, data}))`. Entry types: `DEPOSITED`, `COUNTDOWN_STARTED`, `COUNTDOWN_CANCELLED`, `RELEASE_AUTHORISED`, `SHARE_PUBLISHED`, `THRESHOLD_MET`.
+| From | To | When |
+| --- | --- | --- |
+| AWAITING_BUNDLE | AWAITING_CUSTODY | The ciphertext arrives and matches `bundle.size` and `bundle.sha256` |
+| AWAITING_CUSTODY | PROTECTED | Every trustee has posted a signed custody receipt |
+| PROTECTED | COUNTDOWN | No valid heartbeat for `missed_after_seconds`, or a signed end-of-life notice |
+| COUNTDOWN | PROTECTED | A valid heartbeat arrives, only if the countdown was started by silence |
+| COUNTDOWN | RELEASED | `countdown_seconds` pass |
+| PROTECTED or COUNTDOWN | SUPERSEDED | A newer deposit from the same vendor key names this one in `supersedes` and becomes PROTECTED |
+
+Silence is measured from the latest of: the last heartbeat, protection, and the escrow’s own start. Escrow downtime never counts against a vendor.
+
+## Signed messages
+
+| Message | Signed by | Body |
+| --- | --- | --- |
+| Deposit | vendor | the manifest |
+| Heartbeat | vendor | `{ deposit, seq, ts }`, `seq` strictly increasing, `ts` within 5 minutes |
+| End of life | vendor | `{ type: "end-of-life", deposit, ts, note }` |
+| Custody receipt | trustee | `{ deposit, trustee, share_sha256 }` |
+| Share | trustee | `{ deposit, trustee, share }` |
+| Trustee registration | trustee | `{ id, name, sign_key, enc_key, contact? }` |
+| Log head | escrow | `{ size, head, at }` |
+
+## Transparency log
+
+Each entry is `{ seq, at, type, data, prev, hash }` with `hash = sha256(prev + canonical({ seq, at, type, data }))` and `prev` of entry 0 being 64 zeros. Types: `TRUSTEE_REGISTERED`, `DEPOSITED`, `CUSTODY_CONFIRMED`, `PROTECTED`, `COUNTDOWN_STARTED`, `COUNTDOWN_CANCELLED`, `RELEASE_AUTHORISED`, `SHARE_PUBLISHED`, `THRESHOLD_MET`, `SUPERSEDED`.
 
 ## Trustee duties
 
-Before publishing its share, a trustee independently checks that:
+Before publishing a share, a trustee checks on its own that:
 
-1. the transparency log chain is intact;
-2. the escrow recorded `RELEASE_AUTHORISED` for this deposit;
-3. the full countdown elapsed between `COUNTDOWN_STARTED` and the release;
-4. for a silence trigger, the last vendor heartbeat is validly signed and older than the countdown start; for an end-of-life trigger, the notice is signed by the vendor.
+1. the log chain is intact and its head is signed by the escrow key the trustee pinned on first contact;
+2. the log records `RELEASE_AUTHORISED` for the deposit;
+3. at least `countdown_seconds` passed between `COUNTDOWN_STARTED` and the release;
+4. for a silence trigger, the last heartbeat is validly signed and older than the countdown’s start; for end of life, the plan allows it and the log records it.
 
-It then publishes `{deposit, trustee, share}` signed with its own identity key.
+In manual mode, a person must also approve.
 
 ## Escrow API
 
-| Method | Path | Who |
-| --- | --- | --- |
-| `POST` | `/v1/deposits` | Vendor: `{manifest, ciphertext_b64, signature}` |
-| `GET` | `/v1/deposits/:id` | Anyone: state, countdown, published shares |
-| `GET` | `/v1/deposits/:id/bundle` | Anyone: the ciphertext (public from day one) |
-| `POST` | `/v1/deposits/:id/heartbeat` | Vendor: `{payload: {deposit, seq, ts}, signature}` |
-| `POST` | `/v1/deposits/:id/end-of-life` | Vendor: `{payload: {deposit, ts, note}, signature}` |
-| `POST` | `/v1/deposits/:id/shares` | Trustee, after release: `{trustee, share, signature}` |
-| `GET` | `/v1/deposits/:id/shares` | Anyone, after release |
-| `GET` | `/v1/deposits/:id/evidence` | Trustees: last heartbeat, countdown, log entries |
-| `GET` | `/v1/log?since=n` | Anyone: the transparency log |
+| Method | Path | Who | Body or result |
+| --- | --- | --- | --- |
+| GET | `/v1/identity` | anyone | the escrow’s signing key |
+| GET, POST | `/v1/trustees` | anyone, trustee | registry; POST `{ identity, signature }` |
+| POST | `/v1/deposits` | vendor | `{ manifest, signature, sealed_shares: [{ trustee, sealed }] }` |
+| PUT | `/v1/deposits/:id/bundle` | vendor | the ciphertext, `application/octet-stream` |
+| GET | `/v1/deposits?trustee=&vendor=` | anyone | deposits, filtered |
+| GET | `/v1/deposits/:id` | anyone | state, custody, heartbeats, countdown, shares published |
+| GET | `/v1/deposits/:id/bundle` | anyone | the ciphertext (public from day one) |
+| GET | `/v1/deposits/:id/sealed-shares/:trustee` | anyone | that trustee’s sealed share |
+| POST | `/v1/deposits/:id/custody` | trustee | `{ trustee, receipt, signature }` |
+| POST | `/v1/deposits/:id/heartbeat` | vendor | `{ payload, signature }` |
+| POST | `/v1/deposits/:id/end-of-life` | vendor | `{ payload, signature }` |
+| POST, GET | `/v1/deposits/:id/shares` | trustee, anyone | after release only |
+| GET | `/v1/deposits/:id/evidence` | anyone | last heartbeat, countdown, log |
+| GET | `/v1/log?since=&limit=` | anyone | entries and a signed head |
 
 ## Open questions
 
-- Owner-only release: encrypt shares to an owner registry, or to a key printed on the device?
-- How trustees are chosen, rotated and paid, and what happens when one disappears.
-- Licence templates that make a release legally usable in the major jurisdictions.
-- Proving a bundle is complete before it’s needed: scheduled release drills, reproducible builds.
-- Model weights: size, licences, and partial releases (weights without training data).
+- Owners-only release: shares sealed to an owner registry, or to a key printed on each device?
+- Mirrored escrows: how mirrors agree on one log and one clock.
+- How trustees are chosen, rotated and funded, and what happens when one disappears.
+- Licence templates that make a release legally usable in the main jurisdictions.
+- Release drills: proving a bundle builds and works before it’s ever needed.

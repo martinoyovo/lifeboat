@@ -1,4 +1,9 @@
+node_modules/
+dist/
+*.tsbuildinfo
 data/
 data-test/
-node_modules/
+.lifeboat/
+escrow-data/
+trustee-data/
 .DS_Store
