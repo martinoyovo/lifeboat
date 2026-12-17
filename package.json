@@ -1,0 +1,15 @@
+{
+  "name": "lifeboat-demo",
+  "version": "0.1.0",
+  "description": "Lifeboat: an open escrow that keeps products working after the company behind them is gone. Working demo.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node lifeboat.js",
+    "test": "node --test --test-concurrency=1 test/*.test.js"
+  }
+}
