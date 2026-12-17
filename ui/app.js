@@ -3,7 +3,7 @@
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const host = (u) => (u ? u.replace(/^https?:\/\//, '') : '–');
+const host = (u) => (u ? u.replace(/^https?:\/\//, '') : '-');
 const clock = (iso) => new Date(iso).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
 const kb = (n) => (n >= 1024 ? `${(n / 1024).toFixed(1)} KB` : `${n} B`);
 
@@ -397,7 +397,7 @@ let seenLog = -1;
 function renderLog() {
   const log = S.log;
   if (!log) return;
-  setText('log-head', log.head ? `head ${log.head.slice(0, 12)}` : '–');
+  setText('log-head', log.head ? `head ${log.head.slice(0, 12)}` : '-');
   if (log.size === seenLog) return;
   const firstRender = seenLog === -1;
   const prev = seenLog;

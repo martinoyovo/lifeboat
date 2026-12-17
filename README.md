@@ -48,7 +48,7 @@ Every party is a separate process talking HTTP, as they would be in real life.
                     └──────────────┬─────────────┘
                                    │
   ┌──────────────────┐  signed     ▼                 ┌───────────────────────────┐
-  │ Kestrel Cloud    │ heartbeats ┌─────────────────┐│ Trustees A–E  :4411-4415   │
+  │ Kestrel Cloud    │ heartbeats ┌─────────────────┐│ Trustees A to E :4411-4415  │
   │ (vendor) :4402   │──────────▶ │ Lifeboat escrow │◀┤ each holds 1 key share,   │
   └────────▲─────────┘            │      :4401      │ │ checks evidence, publishes│
            │ sync every 1s        │ bundle, plan,   │ └───────────────────────────┘
