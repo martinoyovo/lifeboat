@@ -1,0 +1,11 @@
+node_modules
+**/node_modules
+**/dist
+**/*.tsbuildinfo
+sandbox
+sandbox.log
+escrow-data
+trustee-data
+.lifeboat
+.git
+examples
