@@ -190,11 +190,3 @@ export function matches(d, q) {
   const hay = [m.product.name, m.product.vendor, m.product.kind, ...(m.product.models ?? []), m.vendor.name, d.id].join(' ').toLowerCase();
   return q.toLowerCase().split(/\s+/).filter(Boolean).every((w) => hay.includes(w));
 }
-
-{
-  const bar = document.createElement('div');
-  bar.setAttribute('role', 'note');
-  bar.style.cssText = 'background: #0f8b8d; color: #fff; font-size: 13px; text-align: center; padding: 8px 16px; line-height: 1.4';
-  bar.textContent = 'This is a demo network, the companies and devices on it are made up';
-  document.body.prepend(bar);
-}

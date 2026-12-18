@@ -43,7 +43,7 @@ for (const d of deposits) {
   if (bundle) put(`v1/deposits/${d.id}/bundle`, Buffer.from(await bundle.arrayBuffer()));
 }
 
-// The browser side: keep live-looking times live, and say plainly that this is a demo
+// The browser side: keep live-looking times live
 const ui = join(out, 'assets/ui.js');
 const at = Date.now();
 const src = readFileSync(ui, 'utf8').replace(
@@ -68,15 +68,7 @@ export async function api(path) {
   const data = Array.isArray(raw) ? raw.map(shift) : shift(raw);`,
 );
 if (src === readFileSync(ui, 'utf8')) throw new Error('could not patch api() in ui.js');
-writeFileSync(ui, `${src}
-{
-  const bar = document.createElement('div');
-  bar.setAttribute('role', 'note');
-  bar.style.cssText = 'background: #0f8b8d; color: #fff; font-size: 13px; text-align: center; padding: 8px 16px; line-height: 1.4';
-  bar.textContent = 'This is a demo network, the companies and devices on it are made up';
-  document.body.prepend(bar);
-}
-`);
+writeFileSync(ui, src);
 
 const pages = [['devices', 'devices.html'], ['d/[0-9a-f]{16}', 'device.html'], ['trustees', 'trustees.html'], ['trustees/join', 'join.html'], ['protect', 'protect.html'], ['log', 'log.html']];
 put('.htaccess', `Options -Indexes
