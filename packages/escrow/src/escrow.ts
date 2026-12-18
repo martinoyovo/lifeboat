@@ -18,7 +18,7 @@ import { DatabaseSync } from 'node:sqlite';
 import {
   canonical, depositId, entryHash, fingerprint, generateIdentity, GENESIS, httpError, Identity, LogEntry, LogType,
   Manifest, SealedShare, sha256, signHead, validateManifest, verifyObject,
-} from '@lifeboat/core';
+} from '@lifeboat-org/core';
 
 export type DepositState = 'AWAITING_BUNDLE' | 'AWAITING_CUSTODY' | 'PROTECTED' | 'COUNTDOWN' | 'RELEASED' | 'SUPERSEDED';
 

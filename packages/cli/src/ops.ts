@@ -10,7 +10,7 @@ import {
   call, combine, decodeShare, decryptFile, depositId, encodeShare, encryptFile, fingerprint, Identity,
   LIFEBOAT_VERSION, Manifest, packArchive, randomKey, seal, sha256, shareAad, signObject, split, unpackArchive,
   validateManifest, verifyObject, BundleFile, SealedShare,
-} from '@lifeboat/core';
+} from '@lifeboat-org/core';
 import { ProjectConfig, planFrom } from './project.js';
 
 const trimUrl = (u: string) => u.replace(/\/+$/, '');

@@ -1,5 +1,5 @@
 {
-  "name": "@lifeboat/cli",
+  "name": "@lifeboat-org/cli",
   "version": "0.1.0",
   "description": "The lifeboat command: protect a product (vendors) or rescue one (owners).",
   "type": "module",
@@ -16,7 +16,7 @@
     "node": ">=22.13"
   },
   "dependencies": {
-    "@lifeboat/core": "0.1.0"
+    "@lifeboat-org/core": "0.1.0"
   },
   "repository": {
     "type": "git",

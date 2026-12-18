@@ -1,7 +1,7 @@
 #!/usr/bin/env -S node --no-warnings=ExperimentalWarning
 // lifeboat-escrow: run a Lifeboat escrow server.
 import { parseArgs } from 'node:util';
-import { fingerprint } from '@lifeboat/core';
+import { fingerprint } from '@lifeboat-org/core';
 import { startEscrow } from './server.js';
 
 const { values } = parseArgs({

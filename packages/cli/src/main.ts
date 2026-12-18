@@ -4,7 +4,7 @@
 import { existsSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
-import { call, collectFiles, fingerprint, formatDuration, GENESIS, LogEntry, verifyChain, verifyHead, sleep, parseDuration } from '@lifeboat/core';
+import { call, collectFiles, fingerprint, formatDuration, GENESIS, LogEntry, verifyChain, verifyHead, sleep, parseDuration } from '@lifeboat-org/core';
 import { deposit, endOfLife, heartbeat, rescue } from './ops.js';
 import { CONFIG, createIdentity, findProject, loadConfig, loadIdentity, loadState, planFrom, saveState, template } from './project.js';
 import { ago, bold, dim, green, inTime, kb, ok, red, state, step, yellow } from './ui.js';

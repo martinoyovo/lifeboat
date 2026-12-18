@@ -2,7 +2,7 @@
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
-import { DEFAULT_PLAN, formatDuration, generateIdentity, Identity, IncludeRule, parseDuration, ReleasePlan } from '@lifeboat/core';
+import { DEFAULT_PLAN, formatDuration, generateIdentity, Identity, IncludeRule, parseDuration, ReleasePlan } from '@lifeboat-org/core';
 
 export interface ProjectConfig {
   $schema?: string;

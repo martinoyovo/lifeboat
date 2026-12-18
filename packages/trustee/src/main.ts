@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
-import { call, fingerprint } from '@lifeboat/core';
+import { call, fingerprint } from '@lifeboat-org/core';
 import { initTrustee, loadProfile, publicProfile, TrusteeNode } from './node.js';
 
 const HELP = `lifeboat-trustee <command> [options]

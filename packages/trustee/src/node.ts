@@ -14,7 +14,7 @@ import { DatabaseSync } from 'node:sqlite';
 import {
   call, decodeShare, fingerprint, generateIdentity, httpError, Identity, LogEntry, Manifest, open, seal,
   serve, sha256, shareAad, signObject, verifyChain, verifyHead, verifyObject,
-} from '@lifeboat/core';
+} from '@lifeboat-org/core';
 
 export interface TrusteeProfile extends Identity {
   id: string;

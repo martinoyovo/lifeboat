@@ -1,5 +1,5 @@
 import type { IncomingMessage } from 'node:http';
-import { serve, httpError, Handler } from '@lifeboat/core';
+import { serve, httpError, Handler } from '@lifeboat-org/core';
 import { Escrow } from './escrow.js';
 import { depositFeed, webFallback } from './web.js';
 

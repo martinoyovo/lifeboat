@@ -1,5 +1,5 @@
 {
-  "name": "@lifeboat/core",
+  "name": "@lifeboat-org/core",
   "version": "0.1.0",
   "description": "Lifeboat core: release plans, crypto, Shamir key splitting, bundles and the transparency log.",
   "type": "module",

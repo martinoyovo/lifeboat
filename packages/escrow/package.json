@@ -1,5 +1,5 @@
 {
-  "name": "@lifeboat/escrow",
+  "name": "@lifeboat-org/escrow",
   "version": "0.1.0",
   "description": "Lifeboat escrow server: holds encrypted bundles, runs the countdown clock and the public transparency log, and serves the public pages.",
   "type": "module",
@@ -17,7 +17,7 @@
     "node": ">=22.13"
   },
   "dependencies": {
-    "@lifeboat/core": "0.1.0"
+    "@lifeboat-org/core": "0.1.0"
   },
   "repository": {
     "type": "git",

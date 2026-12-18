@@ -1,5 +1,5 @@
 {
-  "name": "@lifeboat/trustee",
+  "name": "@lifeboat-org/trustee",
   "version": "0.1.0",
   "description": "Lifeboat trustee node: holds sealed key shares, checks the public evidence and publishes its share when a countdown ends.",
   "type": "module",
@@ -16,7 +16,7 @@
     "node": ">=22.13"
   },
   "dependencies": {
-    "@lifeboat/core": "0.1.0"
+    "@lifeboat-org/core": "0.1.0"
   },
   "repository": {
     "type": "git",
