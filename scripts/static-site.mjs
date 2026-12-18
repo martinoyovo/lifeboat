@@ -102,4 +102,27 @@ RewriteRule ^v1/deposits/([0-9a-f]{16})/shares/?$ v1/deposits/$1/shares.json [L,
 RewriteRule ^v1/trustees/?$ v1/trustees.json [L,T=application/json]
 RewriteRule ^v1/log/?$ v1/log.json [L,T=application/json]
 `);
+// The same routes and headers for Vercel, which ignores .htaccess
+put('vercel.json', `${JSON.stringify({
+  cleanUrls: false,
+  trailingSlash: false,
+  rewrites: [
+    ...pages.map(([p, f]) => ({ source: `/${p.replace('d/[0-9a-f]{16}', 'd/:id([0-9a-f]{16})')}`, destination: `/${f}` })),
+    { source: '/v1/deposits', destination: '/v1/deposits.json' },
+    { source: '/v1/deposits/:id([0-9a-f]{16})', destination: '/v1/deposits/:id.json' },
+    { source: '/v1/deposits/:id([0-9a-f]{16})/shares', destination: '/v1/deposits/:id/shares.json' },
+    { source: '/v1/trustees', destination: '/v1/trustees.json' },
+    { source: '/v1/log', destination: '/v1/log.json' },
+  ],
+  headers: [
+    { source: '/(.*)', headers: [
+      { key: 'Content-Security-Policy', value: "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'" },
+      { key: 'X-Content-Type-Options', value: 'nosniff' },
+      { key: 'Referrer-Policy', value: 'no-referrer' },
+      { key: 'Access-Control-Allow-Origin', value: '*' },
+    ] },
+    { source: '/v1/deposits/:id/bundle', headers: [{ key: 'Content-Type', value: 'application/octet-stream' }] },
+    { source: '/v1/deposits/:id/feed.atom', headers: [{ key: 'Content-Type', value: 'application/atom+xml' }] },
+  ],
+}, null, 2)}\n`);
 console.log(`Static demo written to ${out} (${deposits.length} devices)`);

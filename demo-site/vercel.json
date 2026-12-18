@@ -1,0 +1,27 @@
+{
+  "cleanUrls": false,
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/devices", "destination": "/devices.html" },
+    { "source": "/d/:id([0-9a-f]{16})", "destination": "/device.html" },
+    { "source": "/trustees", "destination": "/trustees.html" },
+    { "source": "/trustees/join", "destination": "/join.html" },
+    { "source": "/protect", "destination": "/protect.html" },
+    { "source": "/log", "destination": "/log.html" },
+    { "source": "/v1/deposits", "destination": "/v1/deposits.json" },
+    { "source": "/v1/deposits/:id([0-9a-f]{16})", "destination": "/v1/deposits/:id.json" },
+    { "source": "/v1/deposits/:id([0-9a-f]{16})/shares", "destination": "/v1/deposits/:id/shares.json" },
+    { "source": "/v1/trustees", "destination": "/v1/trustees.json" },
+    { "source": "/v1/log", "destination": "/v1/log.json" }
+  ],
+  "headers": [
+    { "source": "/(.*)", "headers": [
+      { "key": "Content-Security-Policy", "value": "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'" },
+      { "key": "X-Content-Type-Options", "value": "nosniff" },
+      { "key": "Referrer-Policy", "value": "no-referrer" },
+      { "key": "Access-Control-Allow-Origin", "value": "*" }
+    ] },
+    { "source": "/v1/deposits/:id/bundle", "headers": [ { "key": "Content-Type", "value": "application/octet-stream" } ] },
+    { "source": "/v1/deposits/:id/feed.atom", "headers": [ { "key": "Content-Type", "value": "application/atom+xml" } ] }
+  ]
+}
