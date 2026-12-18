@@ -76,7 +76,7 @@ if (fresh) {
     for (const d of ['server', 'firmware', 'keys', 'docs']) mkdirSync(join(v, d), { recursive: true });
     writeFileSync(join(v, 'server/cloud.js'), `// ${p.vendor} cloud\nconsole.log('ok')\n`);
     writeFileSync(join(v, 'server/schema.sql'), 'create table devices (id text primary key);\n');
-    writeFileSync(join(v, `firmware/${p.slug}-2.3.1.bin`), randomBytes(1024 * 1024 * (2 + Math.floor(Math.random() * 6))));
+    writeFileSync(join(v, `firmware/${p.slug}-2.3.1.bin`), randomBytes(process.env.LIFEBOAT_SANDBOX_FIRMWARE_KB ? 1024 * Number(process.env.LIFEBOAT_SANDBOX_FIRMWARE_KB) : 1024 * 1024 * (2 + Math.floor(Math.random() * 6))));
     writeFileSync(join(v, 'keys/firmware-signing-key.pem'), '-----BEGIN PRIVATE KEY-----\nsandbox\n-----END PRIVATE KEY-----\n');
     writeFileSync(join(v, 'docs/REBUILD.md'), `# Rebuilding ${p.product}\n`);
     await cli(['init', '--vendor', p.vendor, '--product', p.product, '--escrow', ESCROW], v);

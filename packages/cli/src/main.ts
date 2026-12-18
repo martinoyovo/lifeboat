@@ -203,7 +203,7 @@ Then send heartbeats at least every ${cfg.release_plan.heartbeat_every}: ${bold(
       const r = await rescue({ escrow: escrowFor(), id: arg, out, progress: step });
       ok(`Key rebuilt from ${r.shares_used.map((s) => s.name).join(', ')}`);
       for (const f of r.files) console.log(`  ${green('✓')} ${f.path}  ${dim(`${f.kind}, ${kb(f.size)}`)}`);
-      console.log(`\n${bold(`${r.manifest.product.vendor} ${r.manifest.product.name}`)} rescued to ${out}`);
+      console.log(`\n${bold(r.manifest.product.name)} rescued to ${out}`);
       console.log(dim(`Released under ${r.manifest.release_plan.licence}. Every file matches the vendor's signed manifest.`));
       break;
     }
