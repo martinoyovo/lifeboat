@@ -29,10 +29,18 @@ You need Node.js 22.13 or newer.
 ```bash
 git clone https://github.com/martinoyovo/lifeboat && cd lifeboat
 npm install && npm run build
-npm test                          # 18 tests, including a full multi-process run
+npm test                          # 21 tests, including a full multi-process run
 ```
 
 The commands below use `npx lifeboat`, `npx lifeboat-escrow` and `npx lifeboat-trustee` from inside the repo.
+
+### See it in a browser
+
+```bash
+npm run sandbox                   # one escrow, five trustees, five made-up products
+```
+
+Open http://127.0.0.1:7300. The escrow serves its own public pages: every protected device, a live countdown, the trustees and the public log, which your browser checks entry by entry. Each device page has an Atom feed so owners can follow it in any reader. The pages are plain files with no build step and load nothing from other sites. Delete `./sandbox` to start over.
 
 ### Run an escrow
 
@@ -129,7 +137,7 @@ What v0.1 doesn’t do yet: run on more than one escrow, release to owners only,
 
 1. Core and CLI. *Done in v0.1.*
 2. Trustee node as a Docker image, with alerts and an approval window.
-3. Public product pages, a “Lifeboat-protected” badge, a web rescue page and a full design pass.
+3. Public product pages (*first pass done*), a “Lifeboat-protected” badge, a web rescue page and screens for makers and trustees.
 4. Release drills with a first real vendor, mirrored escrows and an independent security review.
 
 ## License

@@ -9,7 +9,8 @@
     "build": "tsc -b packages/core packages/escrow packages/trustee packages/cli && chmod +x packages/*/dist/main.js",
     "clean": "rm -rf packages/*/dist packages/*/tsconfig.tsbuildinfo",
     "test": "npm run build && node --no-warnings=ExperimentalWarning --test --test-concurrency=1 \"packages/*/test/*.test.js\"",
-    "demo": "node examples/kestrel-demo/lifeboat.js"
+    "demo": "node examples/kestrel-demo/lifeboat.js",
+    "sandbox": "node scripts/sandbox.mjs"
   },
   "devDependencies": {
     "@types/node": "^22.13.0",

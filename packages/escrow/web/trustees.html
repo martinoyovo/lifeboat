@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trustees, Lifeboat</title>
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/lifeboat.css">
+<script type="module" src="/assets/trustees.js"></script>
+</head>
+<body>
+<header id="top" class="wrap top"></header>
+<main class="wrap" style="max-width: 920px">
+  <div class="pagehead">
+    <h1 class="h2">Trustees</h1>
+    <p class="sub" style="font-size: 17px">Independent groups that each hold one sealed piece of a key, no single one of them can open anything alone</p>
+  </div>
+  <div class="list" id="list" aria-live="polite"><div class="item"><span class="grow small">Loading</span></div></div>
+  <section class="card" style="margin-top: 40px; gap: 14px">
+    <span class="tile lg t-green" data-ic="Users" data-size="22"></span>
+    <h2 style="font-size: 24px; letter-spacing: -.02em; margin-top: 6px">Become a trustee</h2>
+    <p class="sub">Libraries, repair groups, law clinics and digital rights groups make good trustees. You run one small open source node that holds your pieces, watches the escrow and publishes when a countdown ends, and it never sees what is inside a bundle</p>
+    <div class="cmd" style="margin-top: 6px"><code>lifeboat-trustee init --id your-group --name "Your group"</code><button class="icon-btn" data-copy="lifeboat-trustee init --id your-group --name &quot;Your group&quot;" aria-label="Copy command" title="Copy command"><span data-ic="Copy" data-size="17"></span></button></div>
+    <div class="cmd" style="margin-top: 0"><code id="serve">lifeboat-trustee serve --escrow https://this-escrow --mode manual</code><button class="icon-btn" id="serve-copy" data-copy="" aria-label="Copy command" title="Copy command"><span data-ic="Copy" data-size="17"></span></button></div>
+    <a href="https://github.com/martinoyovo/lifeboat#run-a-trustee" class="lnk">Read the trustee guide<span data-ic="Arrow" data-size="16"></span></a>
+  </section>
+  <section id="trust"></section>
+</main>
+</body>
+</html>

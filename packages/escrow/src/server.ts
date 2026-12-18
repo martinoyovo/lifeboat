@@ -1,5 +1,7 @@
+import type { IncomingMessage } from 'node:http';
 import { serve, httpError, Handler } from '@lifeboat/core';
 import { Escrow } from './escrow.js';
+import { depositFeed, webFallback } from './web.js';
 
 export function routes(e: Escrow): Record<string, Handler> {
   return {
@@ -21,6 +23,7 @@ export function routes(e: Escrow): Record<string, Handler> {
     'POST /v1/deposits/:id/shares': ({ params, body }) => e.publishShare(params.id, body),
     'GET /v1/deposits/:id/shares': ({ params }) => e.shares(params.id),
     'GET /v1/deposits/:id/evidence': ({ params }) => e.evidence(params.id),
+    'GET /v1/deposits/:id/feed.atom': ({ params, req, res }) => depositFeed(e, params.id, res, origin(req)),
 
     'GET /v1/log': ({ query }) => {
       const since = Number(query.get('since') ?? 0);
@@ -31,9 +34,15 @@ export function routes(e: Escrow): Record<string, Handler> {
   };
 }
 
-export async function startEscrow(opts: { port: number; dataDir: string; host?: string; tickMs?: number }) {
+/** Where this escrow is reachable, as the browser sees it */
+function origin(req: IncomingMessage): string {
+  const proto = String(req.headers['x-forwarded-proto'] ?? '').split(',')[0].trim() || 'http';
+  return `${proto === 'https' ? 'https' : 'http'}://${req.headers.host ?? 'localhost'}`;
+}
+
+export async function startEscrow(opts: { port: number; dataDir: string; host?: string; tickMs?: number; web?: boolean }) {
   const escrow = new Escrow(opts.dataDir);
-  const server = await serve(opts.port, routes(escrow), { name: 'escrow', host: opts.host });
+  const server = await serve(opts.port, routes(escrow), { name: 'escrow', host: opts.host, fallback: opts.web === false ? undefined : webFallback() });
   escrow.start(opts.tickMs ?? 1000);
   return {
     escrow,

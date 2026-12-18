@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lifeboat, devices that outlive their makers</title>
+<meta name="description" content="Open escrow for connected devices. If a maker goes silent, independent trustees hand the firmware, keys and server code to the people who own the devices">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/lifeboat.css">
+<script type="module" src="/assets/home.js"></script>
+</head>
+<body>
+<header id="top" class="wrap top"></header>
+<main class="wrap">
+  <section class="hero">
+    <div class="art" data-art="hero"></div>
+    <span class="badge"><span data-ic="Verify" data-size="15"></span>Open escrow for connected devices</span>
+    <h1 class="h1">Devices that outlive their makers</h1>
+    <p class="lede">Makers put their firmware, signing keys and server code in Lifeboat, and if they ever go silent, independent trustees hand it to the people who own the devices</p>
+    <div class="actions">
+      <a href="https://github.com/martinoyovo/lifeboat#protect-a-product-vendor" class="pill dark">Protect your product</a>
+      <a href="#check" class="pill light"><span data-ic="Search" data-size="17"></span>Check a device</a>
+    </div>
+  </section>
+
+  <section class="finder" id="check">
+    <label for="q">Is your device covered?</label>
+    <form role="search" id="find">
+      <div class="field"><span data-ic="Search"></span><input id="q" name="q" placeholder="Search a device or a company" autocomplete="off"></div>
+      <button class="pill dark" style="height: 52px">Search</button>
+    </form>
+    <div class="results" id="results" aria-live="polite"></div>
+    <div class="small" id="hint">Every protected device has a public page with its status, its trustees and its full history</div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="section-head"><h2 class="h2">How it works</h2><p>Three steps, all public, none of them needs the maker to cooperate at the end</p></div>
+    <div class="grid3">
+      <div class="card" style="gap: 6px; padding: 24px"><div class="art-box" data-art="deposit"></div><div class="label">Step 1</div><h3 style="font-size: 20px; letter-spacing: -.02em">The maker deposits</h3><p class="sub">Firmware, the signing key and the server code, encrypted on the maker's machine before they ever reach the escrow</p></div>
+      <div class="card" style="gap: 6px; padding: 24px"><div class="art-box" data-art="listen"></div><div class="label">Step 2</div><h3 style="font-size: 20px; letter-spacing: -.02em">Lifeboat listens</h3><p class="sub">The maker checks in regularly, and silence starts a public countdown it can stop at any time</p></div>
+      <div class="card" style="gap: 6px; padding: 24px"><div class="art-box" data-art="release"></div><div class="label">Step 3</div><h3 style="font-size: 20px; letter-spacing: -.02em">Owners get the keys</h3><p class="sub">Trustees publish their pieces of the key, and once enough are out, anyone can unlock the bundle</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2 class="h2">Built for everyone in the room</h2></div>
+    <div class="grid3">
+      <div class="card" style="gap: 14px"><span class="tile lg t-teal" data-ic="Vendor" data-size="22"></span><h3 style="margin-top: 6px; font-size: 20px; letter-spacing: -.02em">For makers</h3><p class="sub" style="flex: 1">Show buyers their device won't die with your company, deposit with one command and keep it fresh with one line of code</p><a href="https://github.com/martinoyovo/lifeboat#protect-a-product-vendor" class="lnk">Protect a product<span data-ic="Arrow" data-size="16"></span></a></div>
+      <div class="card" style="gap: 14px"><span class="tile lg t-blue" data-ic="Device" data-size="22"></span><h3 style="margin-top: 6px; font-size: 20px; letter-spacing: -.02em">For owners</h3><p class="sub" style="flex: 1">Look up any device, follow its maker's check-ins, and rescue it with one command if it ever comes to that</p><a href="/devices" class="lnk">Check a device<span data-ic="Arrow" data-size="16"></span></a></div>
+      <div class="card" style="gap: 14px"><span class="tile lg t-green" data-ic="Users" data-size="22"></span><h3 style="margin-top: 6px; font-size: 20px; letter-spacing: -.02em">For trustees</h3><p class="sub" style="flex: 1">Libraries, repair groups and law clinics each hold one sealed piece of a key and run a small open source node</p><a href="/trustees" class="lnk">Become a trustee<span data-ic="Arrow" data-size="16"></span></a></div>
+    </div>
+  </section>
+
+  <section id="trust"></section>
+</main>
+</body>
+</html>
