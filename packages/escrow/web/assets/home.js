@@ -23,5 +23,5 @@ form.addEventListener('submit', async (e) => {
   hint.hidden = true;
   out.innerHTML = found.length
     ? `<div class="list">${found.slice(0, 6).map(deviceRow).join('')}</div>${found.length > 6 ? `<a class="lnk" href="/devices?q=${encodeURIComponent(q)}">See all ${found.length} results${ic('Arrow', 16)}</a>` : ''}`
-    : `<div class="small">Nothing matches “${esc(q)}” yet. If you own it, ask the maker to protect it with Lifeboat</div>`;
+    : `<div class="small">Nothing matches “${esc(q)}” yet. If you own one, ask the company to add it to Lifeboat</div>`;
 });

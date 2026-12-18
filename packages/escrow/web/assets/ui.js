@@ -22,13 +22,13 @@ export function chrome(active) {
     top.className = 'wrap top';
     top.innerHTML = `<a href="/" class="brand">${logo()}Lifeboat</a>
       <nav class="nav" aria-label="Main">${LINKS.map(([l, h]) => `<a href="${h}"${l === active ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav>
-      <div class="top-end"><a href="${DOCS}" class="pill dark sm">Protect a product</a></div>`;
+      <div class="top-end"><a href="${DOCS}" class="pill dark sm">Add your product</a></div>`;
   }
   const trust = document.getElementById('trust');
   if (trust) {
     trust.className = 'trust';
     trust.innerHTML = `<span>${ic('Sealed', 16)}Lifeboat never holds the key</span>
-      <span>${ic('Log', 16)}<span>Every event is on a <a href="/log">public log</a></span></span>
+      <span>${ic('Log', 16)}<span>Everything that happens is on a <a href="/log">public log</a></span></span>
       <span>${ic('Verify', 16)}<span><a href="https://github.com/martinoyovo/lifeboat">Open source</a>, anyone can check it</span></span>`;
   }
   if (!document.querySelector('body > footer')) {
@@ -36,9 +36,9 @@ export function chrome(active) {
     f.className = 'foot';
     const col = (title, links) => `<div><div class="foot-h">${title}</div>${links.map(([l, h]) => `<a href="${h}">${l}</a>`).join('')}</div>`;
     f.innerHTML = `<div class="wrap foot-in">
-        <div class="foot-brand"><a href="/" class="brand">${logo()}Lifeboat</a><p>Open escrow for connected devices, so they keep working after the company behind them is gone</p></div>
+        <div class="foot-brand"><a href="/" class="brand">${logo()}Lifeboat</a><p>Keeps smart devices working after the company behind them is gone</p></div>
         ${col('Owners', [['Devices', '/devices'], ['How it works', '/#how'], ['Public log', '/log']])}
-        ${col('Makers', [['Protect a product', '/protect'], ['Release plan spec', `${SOURCE}/blob/main/spec/release-plan.md`]])}
+        ${col('Companies', [['Add your product', '/protect'], ['Release plan spec', `${SOURCE}/blob/main/spec/release-plan.md`]])}
         ${col('Trustees', [['All trustees', '/trustees'], ['Become a trustee', '/trustees/join']])}
       </div>
       <div class="wrap foot-base"><span>Open source under the MIT licence</span><a href="https://github.com/martinoyovo/lifeboat">Source on GitHub${ic("Arrow", 15)}</a></div>`;

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Protect a product, Lifeboat</title>
-<meta name="description" content="Put your firmware, signing keys and server code in escrow so your devices keep working if your company is ever gone">
+<title>Add your product, Lifeboat</title>
+<meta name="description" content="Put your firmware, keys and server code in escrow so your customers' devices keep working even if your company doesn't">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/lifeboat.css">
@@ -15,15 +15,15 @@
 <main class="wrap" style="max-width: 920px">
   <div class="pagehead">
     <span class="tile lg t-teal" data-ic="Vendor" data-size="22"></span>
-    <h1 class="h2">Protect a product</h1>
-    <p class="sub" style="font-size: 17px">Show buyers their device won't die with your company. You deposit once from your own machine, everything is encrypted before it leaves, and a heartbeat keeps the countdown from ever starting</p>
+    <h1 class="h2">Add your product</h1>
+    <p class="sub" style="font-size: 17px">Your customers bought something that depends on you, this makes sure it keeps working even if you're not around, you upload once from your own computer, everything is locked before it leaves, and a daily check-in keeps the countdown from starting</p>
   </div>
 
   <ol class="guide">
     <li class="gstep">
       <span class="n">1</span>
       <div>
-        <h2>Install the command</h2>
+        <h2>Install it</h2>
         <p>You need Node.js 22.13 or newer</p>
         <div class="cmd"><code>npm i -g @lifeboat/cli</code><button class="icon-btn" data-copy="npm i -g @lifeboat/cli" aria-label="Copy command" title="Copy command"><span data-ic="Copy" data-size="17"></span></button></div>
       </div>
@@ -32,7 +32,7 @@
       <span class="n">2</span>
       <div>
         <h2>Set up your product</h2>
-        <p>Run it in your product's folder. It writes <code>lifeboat.json</code> and makes your vendor key in <code>.lifeboat/</code>, keep that folder out of git</p>
+        <p>Run this in your product's folder, it creates <code>lifeboat.json</code> and your private key in <code>.lifeboat/</code>, keep that folder out of git</p>
         <div class="cmd"><code data-tpl>lifeboat init --vendor "Your company" --product "Your product" --escrow {ESCROW}</code><button class="icon-btn" data-copy-tpl aria-label="Copy command" title="Copy command"><span data-ic="Copy" data-size="17"></span></button></div>
       </div>
     </li>
@@ -40,7 +40,7 @@
       <span class="n">3</span>
       <div>
         <h2>Pick your trustees</h2>
-        <p>Choose who holds the pieces of your key and how many of them it takes to rebuild it, then put their ids under <code>custody</code> in <code>lifeboat.json</code></p>
+        <p>Choose who holds the pieces of your key and how many it takes to put it back together, then add their ids under <code>custody</code> in <code>lifeboat.json</code></p>
         <div class="list" id="trustees" aria-live="polite" style="margin-top: 14px"><div class="item"><span class="grow small">Loading trustees</span></div></div>
 <pre class="codeblock">"custody": { "threshold": 3, "trustees": [<span id="ids">"repair", "law", "library", "rights", "audit"</span>] }</pre>
       </div>
@@ -49,7 +49,7 @@
       <span class="n">4</span>
       <div>
         <h2>Choose what goes in</h2>
-        <p>List the firmware, signing keys and server code under <code>include</code>, then check exactly what the bundle will hold before anything is uploaded</p>
+        <p>List your firmware, keys and server code under <code>include</code>, then see exactly what goes in before anything is uploaded</p>
 <pre class="codeblock">"include": [
   { "path": "firmware", "kind": "firmware" },
   { "path": "keys/firmware-signing-key.pem", "kind": "signing-key" },
@@ -61,8 +61,8 @@
     <li class="gstep">
       <span class="n">5</span>
       <div>
-        <h2>Deposit</h2>
-        <p>Encrypts the bundle with a fresh key, splits the key between your trustees, seals each piece to its trustee and wipes the key. Your device gets its public page as soon as every trustee confirms</p>
+        <h2>Upload it</h2>
+        <p>Locks your files with a brand new key, splits that key between your trustees and throws the original away, your product gets its own public page once every trustee confirms</p>
         <div class="cmd"><code>lifeboat deposit</code><button class="icon-btn" data-copy="lifeboat deposit" aria-label="Copy command" title="Copy command"><span data-ic="Copy" data-size="17"></span></button></div>
       </div>
     </li>
@@ -70,15 +70,15 @@
       <span class="n">6</span>
       <div>
         <h2>Keep checking in</h2>
-        <p>One signed heartbeat a day keeps the countdown from starting. Run it in a loop, from cron or from CI with your key in <code>LIFEBOAT_VENDOR_KEY</code></p>
+        <p>Check in once a day and the countdown never starts, leave it running, put it in cron, or run it from CI with your key in <code>LIFEBOAT_VENDOR_KEY</code></p>
         <div class="cmd"><code>lifeboat heartbeat --every 1d</code><button class="icon-btn" data-copy="lifeboat heartbeat --every 1d" aria-label="Copy command" title="Copy command"><span data-ic="Copy" data-size="17"></span></button></div>
       </div>
     </li>
   </ol>
 
   <section class="card" style="margin-top: 40px; gap: 10px">
-    <h2 style="font-size: 20px; letter-spacing: -.02em">Already protected?</h2>
-    <p class="sub">Run <code>lifeboat status</code> to see your deposit, or find it on the <a href="/devices">devices page</a>. Depositing again files a new version that replaces the old one once your trustees confirm</p>
+    <h2 style="font-size: 20px; letter-spacing: -.02em">Already set up?</h2>
+    <p class="sub">Run <code>lifeboat status</code> to see how it's doing, or find it on the <a href="/devices">devices page</a>, uploading again replaces the old version once your trustees confirm</p>
   </section>
   <section id="trust"></section>
 </main>

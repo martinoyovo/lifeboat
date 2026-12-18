@@ -212,3 +212,13 @@ main.wrap { padding-bottom: 64px; }
 .gstep p { margin: 6px 0 0; color: var(--g2); }
 .gstep .cmd { margin-top: 14px; }
 .codeblock { margin: 14px 0 0; background: var(--soft); border-radius: 12px; padding: 14px 18px; overflow-x: auto; font: 13px/1.6 var(--mono); color: var(--ink); }
+
+/* questions */
+.faq { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 40px; }
+.faq-head { font-size: 24px; letter-spacing: -.02em; margin-bottom: 12px; }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; font-size: 16px; font-weight: 500; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: '+'; font-size: 20px; font-weight: 400; color: var(--g2); }
+.faq details[open] summary::after { content: '\2212'; }
+.faq details p { margin: 0 0 20px; color: var(--g2); max-width: 720px; }
