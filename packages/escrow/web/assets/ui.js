@@ -30,6 +30,19 @@ export function chrome(active) {
       <span>${ic('Log', 16)}<span>Every event is on a <a href="/log">public log</a></span></span>
       <span>${ic('Verify', 16)}<span><a href="https://github.com/martinoyovo/lifeboat">Open source</a>, anyone can check it</span></span>`;
   }
+  if (!document.querySelector('body > footer')) {
+    const f = document.createElement('footer');
+    f.className = 'foot';
+    const col = (title, links) => `<div><div class="foot-h">${title}</div>${links.map(([l, h]) => `<a href="${h}">${l}</a>`).join('')}</div>`;
+    f.innerHTML = `<div class="wrap foot-in">
+        <div class="foot-brand"><a href="/" class="brand">${logo()}Lifeboat</a><p>Open escrow for connected devices, so they keep working after the company behind them is gone</p></div>
+        ${col('Owners', [['Devices', '/devices'], ['How it works', '/#how'], ['Public log', '/log']])}
+        ${col('Makers', [['Protect a product', DOCS.replace('#readme', '#protect-a-product-vendor')], ['Release plan spec', 'https://github.com/martinoyovo/lifeboat/blob/core-cli/spec/release-plan.md']])}
+        ${col('Trustees', [['All trustees', '/trustees'], ['Run a trustee node', DOCS.replace('#readme', '#run-a-trustee')]])}
+      </div>
+      <div class="wrap foot-base"><span>Open source under the MIT licence</span><a href="https://github.com/martinoyovo/lifeboat">Source on GitHub${ic("Arrow", 15)}</a></div>`;
+    document.body.append(f);
+  }
   for (const el of document.querySelectorAll('[data-ic]')) el.innerHTML = ic(el.dataset.ic, Number(el.dataset.size || 18), Number(el.dataset.sw || 1.6));
 }
 
