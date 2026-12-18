@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Become a trustee, Lifeboat</title>
+<meta name="description" content="Run a small free program that holds locked pieces of companies' keys and publishes them when a countdown ends">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/lifeboat.css">
+<script type="module" src="/assets/guide.js" data-page="join"></script>
+</head>
+<body>
+<header id="top" class="wrap top"></header>
+<main class="wrap" style="max-width: 920px">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/trustees">Trustees</a><span aria-hidden="true">/</span><span aria-current="page">Become a trustee</span></nav>
+  <div class="pagehead">
+    <span class="tile lg t-green" data-ic="Users" data-size="22"></span>
+    <h1 class="h2">Become a trustee</h1>
+    <p class="sub" style="font-size: 17px">Libraries, repair shops, law clinics and digital rights groups each hold one locked piece of a company's key, you never see what's inside, and no single piece opens anything</p>
+  </div>
+
+  <ol class="guide">
+    <li class="gstep">
+      <span class="n">1</span>
+      <div>
+        <h2>Install it</h2>
+        <p>Any computer that stays on, with Node.js 22.13 or newer, it doesn't need any open ports</p>
+        <div class="cmd"><code>npm i -g @lifeboat-org/trustee</code><button class="icon-btn" data-copy="npm i -g @lifeboat-org/trustee" aria-label="Copy command" title="Copy command"><span data-ic="Copy" data-size="17"></span></button></div>
+      </div>
+    </li>
+    <li class="gstep">
+      <span class="n">2</span>
+      <div>
+        <h2>Create your keys</h2>
+        <p>Pick a short id, that's how companies will list you, the contact is how people reach you</p>
+        <div class="cmd"><code>lifeboat-trustee init --id your-group --name "Your group" --contact keys@example.org</code><button class="icon-btn" data-copy='lifeboat-trustee init --id your-group --name "Your group" --contact keys@example.org' aria-label="Copy command" title="Copy command"><span data-ic="Copy" data-size="17"></span></button></div>
+      </div>
+    </li>
+    <li class="gstep">
+      <span class="n">3</span>
+      <div>
+        <h2>Start it up</h2>
+        <p>It signs you up with this escrow, picks up your pieces and keeps an eye out for releases, in manual mode nothing gets published until you say so</p>
+        <div class="cmd"><code data-tpl>lifeboat-trustee serve --escrow {ESCROW} --mode manual</code><button class="icon-btn" data-copy-tpl aria-label="Copy command" title="Copy command"><span data-ic="Copy" data-size="17"></span></button></div>
+        <p class="small" style="margin-top: 10px">Add <code>--webhook &lt;url&gt;</code> to get an event when something needs you</p>
+      </div>
+    </li>
+    <li class="gstep">
+      <span class="n">4</span>
+      <div>
+        <h2>Approve a release</h2>
+        <p>When a countdown ends, your node double-checks everything on its own, then you approve and it publishes your piece</p>
+        <div class="cmd"><code>lifeboat-trustee status</code><button class="icon-btn" data-copy="lifeboat-trustee status" aria-label="Copy command" title="Copy command"><span data-ic="Copy" data-size="17"></span></button></div>
+        <div class="cmd" style="margin-top: 10px"><code>lifeboat-trustee approve &lt;deposit&gt;</code><button class="icon-btn" data-copy="lifeboat-trustee approve <deposit>" aria-label="Copy command" title="Copy command"><span data-ic="Copy" data-size="17"></span></button></div>
+      </div>
+    </li>
+  </ol>
+
+  <section class="faq" id="questions" aria-labelledby="q-head">
+    <h2 id="q-head" class="faq-head">Questions about trustees</h2>
+    <details open>
+      <summary>Who are the trustees</summary>
+      <p>Independent groups with no stake in any one company, like public libraries, law clinics, repair networks, digital rights groups and security auditors</p>
+    </details>
+    <details>
+      <summary>How do they get picked</summary>
+      <p>For the pilot, we invite the founding trustees ourselves, later on, new trustees apply in public on the log where anyone can see it, either way, each company picks its own trustees and decides how many of them have to agree</p>
+    </details>
+    <details>
+      <summary>What does it take to be one</summary>
+      <p>You need to be a real organization with a public contact and no ties to the companies you hold keys for, you sign a pledge to check the evidence before you publish, keep backups and answer within 7 days, and once a year you run a drill that proves you still have your piece</p>
+    </details>
+    <details>
+      <summary>What if one trustee goes rogue</summary>
+      <p>Nothing happens, a key is usually split so any 3 of 5 trustees can put it back together, one piece alone tells you nothing, and Lifeboat itself never holds the key at any point</p>
+    </details>
+    <details>
+      <summary>Can anyone sign up today</summary>
+      <p>Yes, right now any group can register a node, the rules above are the plan for the pilot and aren't enforced yet</p>
+    </details>
+  </section>
+
+  <section class="card" style="margin-top: 40px; gap: 10px">
+    <h2 style="font-size: 20px; letter-spacing: -.02em">Back up your data folder</h2>
+    <p class="sub">Your keys and pieces live in <code>./trustee-data</code>, if you lose that folder you lose your pieces, so back it up somewhere only your group can get to</p>
+  </section>
+  <section id="trust"></section>
+</main>
+</body>
+</html>

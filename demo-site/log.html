@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Public log, Lifeboat</title>
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/lifeboat.css">
+<script type="module" src="/assets/log.js"></script>
+</head>
+<body>
+<header id="top" class="wrap top"></header>
+<main class="wrap" style="max-width: 920px">
+  <div class="pagehead">
+    <h1 class="h2">Public log</h1>
+    <p class="sub" style="font-size: 17px">Everything that's happened, in order, each entry is linked to the one before it so nobody can quietly change the past</p>
+    <div style="margin-top: 8px"><span class="verify wait" id="verify"><span data-ic="Countdown" data-size="16"></span>Checking the chain in your browser</span></div>
+  </div>
+  <div id="filter"></div>
+  <div class="log" id="log" aria-live="polite"><div class="log-row"><span class="seq"></span><span class="small">Loading</span><span></span></div></div>
+  <section id="trust"></section>
+</main>
+</body>
+</html>

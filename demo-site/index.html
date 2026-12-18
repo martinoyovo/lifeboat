@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lifeboat, keep devices working after the company is gone</title>
+<meta name="description" content="If the company behind your smart device shuts down, Lifeboat makes sure you still get what you need to keep it working">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/lifeboat.css">
+<script type="module" src="/assets/home.js"></script>
+</head>
+<body>
+<header id="top" class="wrap top"></header>
+<main class="wrap">
+  <section class="hero">
+    <div class="art" data-art="hero"></div>
+    <span class="badge"><span data-ic="Verify" data-size="15"></span>Open source escrow for smart devices</span>
+    <h1 class="h1">Keep devices working after the company is gone</h1>
+    <p class="lede">Companies that make smart devices put their firmware, keys and server code here, if they shut down or just go quiet, the people who bought those devices get everything they need to keep them running</p>
+    <div class="actions">
+      <a href="/protect" class="pill dark">Add your product</a>
+      <a href="#check" class="pill light"><span data-ic="Search" data-size="17"></span>Check a device</a>
+    </div>
+  </section>
+
+  <section class="finder" id="check">
+    <label for="q">Is your device covered?</label>
+    <form role="search" id="find">
+      <div class="field"><span data-ic="Search"></span><input id="q" name="q" placeholder="Search a device or a company" autocomplete="off"></div>
+      <button class="pill dark" style="height: 52px">Search</button>
+    </form>
+    <div class="results" id="results" aria-live="polite"></div>
+    <div class="small" id="hint">Every covered device has its own page, so you can always see where things stand</div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="section-head"><h2 class="h2">How it works</h2><p>Three steps, all out in the open, and the last one doesn't need the company's help</p></div>
+    <div class="grid3">
+      <div class="card" style="gap: 6px; padding: 24px"><div class="art-box" data-art="deposit"></div><div class="label">Step 1</div><h3 style="font-size: 20px; letter-spacing: -.02em">The company hands it over</h3><p class="sub">Firmware, signing key and server code, locked on the company's own computer before anything is uploaded</p></div>
+      <div class="card" style="gap: 6px; padding: 24px"><div class="art-box" data-art="listen"></div><div class="label">Step 2</div><h3 style="font-size: 20px; letter-spacing: -.02em">The company checks in</h3><p class="sub">A quick signal every day says they're still around, if it stops, a public countdown starts and they can cancel it anytime</p></div>
+      <div class="card" style="gap: 6px; padding: 24px"><div class="art-box" data-art="release"></div><div class="label">Step 3</div><h3 style="font-size: 20px; letter-spacing: -.02em">Owners get the files</h3><p class="sub">Independent groups each hold a piece of the key, when the countdown ends they publish their pieces and anyone can unlock the files</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2 class="h2">Who it's for</h2></div>
+    <div class="grid3">
+      <div class="card" style="gap: 14px"><span class="tile lg t-teal" data-ic="Vendor" data-size="22"></span><h3 style="margin-top: 6px; font-size: 20px; letter-spacing: -.02em">For companies</h3><p class="sub" style="flex: 1">Show customers their device won't turn into a brick if things go wrong, one command to set it up, one line to keep it going</p><a href="/protect" class="lnk">Add your product<span data-ic="Arrow" data-size="16"></span></a></div>
+      <div class="card" style="gap: 14px"><span class="tile lg t-blue" data-ic="Device" data-size="22"></span><h3 style="margin-top: 6px; font-size: 20px; letter-spacing: -.02em">For owners</h3><p class="sub" style="flex: 1">Check if your device is covered, follow along, and get the files if the company ever shuts down</p><a href="/devices" class="lnk">Check a device<span data-ic="Arrow" data-size="16"></span></a></div>
+      <div class="card" style="gap: 14px"><span class="tile lg t-green" data-ic="Users" data-size="22"></span><h3 style="margin-top: 6px; font-size: 20px; letter-spacing: -.02em">For trustees</h3><p class="sub" style="flex: 1">Libraries, repair shops and law clinics each hold one locked piece of a key, using a small free program</p><a href="/trustees" class="lnk">Become a trustee<span data-ic="Arrow" data-size="16"></span></a></div>
+    </div>
+  </section>
+
+  <section id="trust"></section>
+</main>
+</body>
+</html>

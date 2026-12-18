@@ -1,0 +1,27 @@
+Options -Indexes
+DirectorySlash Off
+DirectoryIndex index.html
+AddType application/atom+xml .atom
+AddType font/woff2 .woff2
+AddType text/javascript .js
+<Files "bundle">
+  ForceType application/octet-stream
+</Files>
+<IfModule mod_headers.c>
+  Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "no-referrer"
+  Header always set Access-Control-Allow-Origin "*"
+</IfModule>
+RewriteEngine On
+RewriteRule ^devices/?$ devices.html [L]
+RewriteRule ^d/[0-9a-f]{16}/?$ device.html [L]
+RewriteRule ^trustees/?$ trustees.html [L]
+RewriteRule ^trustees/join/?$ join.html [L]
+RewriteRule ^protect/?$ protect.html [L]
+RewriteRule ^log/?$ log.html [L]
+RewriteRule ^v1/deposits/?$ v1/deposits.json [L,T=application/json]
+RewriteRule ^v1/deposits/([0-9a-f]{16})/?$ v1/deposits/$1.json [L,T=application/json]
+RewriteRule ^v1/deposits/([0-9a-f]{16})/shares/?$ v1/deposits/$1/shares.json [L,T=application/json]
+RewriteRule ^v1/trustees/?$ v1/trustees.json [L,T=application/json]
+RewriteRule ^v1/log/?$ v1/log.json [L,T=application/json]

@@ -52,6 +52,8 @@ npm run sandbox                   # one escrow, five trustees, five made-up prod
 
 Open http://127.0.0.1:7300. The escrow serves its own public pages: every protected device, a live countdown, the trustees and the public log, which your browser checks entry by entry. Each device page has an Atom feed so owners can follow it in any reader. The pages are plain files with no build step and load nothing from other sites. Delete `./sandbox` to start over.
 
+A frozen copy of the sandbox lives in `demo-site/` and is what openlifeboat.org serves, rebuild it with `scripts/static-site.mjs`
+
 ### Run an escrow
 
 ```bash

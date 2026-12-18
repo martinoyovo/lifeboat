@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devices, Lifeboat</title>
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/lifeboat.css">
+<script type="module" src="/assets/devices.js"></script>
+</head>
+<body>
+<header id="top" class="wrap top"></header>
+<main class="wrap" style="max-width: 920px">
+  <div class="pagehead">
+    <h1 class="h2">Devices</h1>
+    <p class="sub" style="font-size: 17px">Every product covered here, and when its company last checked in</p>
+  </div>
+  <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 20px">
+    <div class="field" style="height: 44px; flex: 1"><span data-ic="Search"></span><input id="q" placeholder="Search a device or a company" autocomplete="off" aria-label="Search devices"></div>
+    <div id="filters" style="display: flex; gap: 8px; flex-wrap: wrap" role="group" aria-label="Filter by status"></div>
+  </div>
+  <div id="list" aria-live="polite"><div class="list"><div class="item"><span class="grow small">Loading</span></div></div></div>
+  <section id="trust"></section>
+</main>
+</body>
+</html>

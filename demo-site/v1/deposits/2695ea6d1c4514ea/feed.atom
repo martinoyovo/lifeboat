@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Hearthly Hub by Hearthly, Lifeboat</title>
+  <id>urn:lifeboat:2695ea6d1c4514ea</id>
+  <link rel="alternate" href="http://127.0.0.1:7300/d/2695ea6d1c4514ea"/>
+  <updated>2026-12-18T04:53:21.811Z</updated>
+  <entry>
+    <title>A trustee published its piece of the key</title>
+    <id>urn:lifeboat:log:49</id>
+    <updated>2026-12-18T04:53:21.811Z</updated>
+    <link rel="alternate" href="http://127.0.0.1:7300/d/2695ea6d1c4514ea"/>
+    <content type="text">Hearthly Hub by Hearthly: A trustee published its piece of the key, log entry 49, hash 09cd84dc3e44b8058e82303f96c97a055f99736d3e4066d209b34f2b88f84769</content>
+  </entry>
+  <entry>
+    <title>A trustee published its piece of the key</title>
+    <id>urn:lifeboat:log:48</id>
+    <updated>2026-12-18T04:53:21.748Z</updated>
+    <link rel="alternate" href="http://127.0.0.1:7300/d/2695ea6d1c4514ea"/>
+    <content type="text">Hearthly Hub by Hearthly: A trustee published its piece of the key, log entry 48, hash 250c23424b71cee9e156a7292b575a9ceae8379400e93d03095b74eb4fd460d4</content>
+  </entry>
+  <entry>
+    <title>Enough pieces are public, anyone can rebuild the key</title>
+    <id>urn:lifeboat:log:47</id>
+    <updated>2026-12-18T04:53:21.696Z</updated>
+    <link rel="alternate" href="http://127.0.0.1:7300/d/2695ea6d1c4514ea"/>
+    <content type="text">Hearthly Hub by Hearthly: Enough pieces are public, anyone can rebuild the key, log entry 47, hash e7b86ceafb9a0f41e187468872a90b1bfdbd0e443bd6598ec792f0adc4beb81c</content>
+  </entry>
+  <entry>
+    <title>A trustee published its piece of the key</title>
+    <id>urn:lifeboat:log:46</id>
+    <updated>2026-12-18T04:53:21.696Z</updated>
+    <link rel="alternate" href="http://127.0.0.1:7300/d/2695ea6d1c4514ea"/>
+    <content type="text">Hearthly Hub by Hearthly: A trustee published its piece of the key, log entry 46, hash 15f3018c0e9900c0692d4eb6fa13c91a1fb7a9ced38872d669a899627f3915be</content>
+  </entry>
+  <entry>
+    <title>A trustee published its piece of the key</title>
+    <id>urn:lifeboat:log:45</id>
+    <updated>2026-12-18T04:53:21.635Z</updated>
+    <link rel="alternate" href="http://127.0.0.1:7300/d/2695ea6d1c4514ea"/>
+    <content type="text">Hearthly Hub by Hearthly: A trustee published its piece of the key, log entry 45, hash a5014d1b3f0d822b3d45165829e465c1300a858ead27105903f31d01be029589</content>
+  </entry>
+  <entry>
+    <title>A trustee published its piece of the key</title>
+    <id>urn:lifeboat:log:44</id>
+    <updated>2026-12-18T04:53:21.590Z</updated>
+    <link rel="alternate" href="http://127.0.0.1:7300/d/2695ea6d1c4514ea"/>
+    <content type="text">Hearthly Hub by Hearthly: A trustee published its piece of the key, log entry 44, hash 735b32036e6b9b0dc35aabac5ad94699070f0f98a24c40995a026b0f41016dbe</content>
+  </entry>
+  <entry>
+    <title>The countdown ended, trustees may publish their pieces</title>
+    <id>urn:lifeboat:log:43</id>
+    <updated>2026-12-18T04:53:21.246Z</updated>
+    <link rel="alternate" href="http://127.0.0.1:7300/d/2695ea6d1c4514ea"/>
+    <content type="text">Hearthly Hub by Hearthly: The countdown ended, trustees may publish their pieces, log entry 43, hash 4fec3d91e62051de4a5b5f748002dac9ec5ac1e41db49f4f1068687b9bfdd804</content>
+  </entry>
+  <entry>
+    <title>The public countdown started, the key goes public 2026-12-18 unless the maker checks in</title>
+    <id>urn:lifeboat:log:42</id>
+    <updated>2026-12-18T04:53:17.229Z</updated>
+    <link rel="alternate" href="http://127.0.0.1:7300/d/2695ea6d1c4514ea"/>
+    <content type="text">Hearthly Hub by Hearthly: The public countdown started, log entry 42, hash a84eb344f7102c54fb1a91ea5034598df0deaafe8f873b642c8e55ad29d5a3db</content>
+  </entry>
+  <entry>
+    <title>Protected, every trustee holds its piece</title>
+    <id>urn:lifeboat:log:25</id>
+    <updated>2026-12-18T04:53:14.764Z</updated>
+    <link rel="alternate" href="http://127.0.0.1:7300/d/2695ea6d1c4514ea"/>
+    <content type="text">Hearthly Hub by Hearthly: Protected, every trustee holds its piece, log entry 25, hash bd789e7e131c1de6c1b96d4bf6c322b1e16b7f7a43e98312a1f80aa6cd68d71b</content>
+  </entry>
+  <entry>
+    <title>A trustee confirmed it holds its piece</title>
+    <id>urn:lifeboat:log:24</id>
+    <updated>2026-12-18T04:53:14.764Z</updated>
+    <link rel="alternate" href="http://127.0.0.1:7300/d/2695ea6d1c4514ea"/>
+    <content type="text">Hearthly Hub by Hearthly: A trustee confirmed it holds its piece, log entry 24, hash d254fc53e52b269f9b74ce6f90a928c54d24887f58fe211401c63624d8709a7f</content>
+  </entry>
+  <entry>
+    <title>A trustee confirmed it holds its piece</title>
+    <id>urn:lifeboat:log:23</id>
+    <updated>2026-12-18T04:53:14.700Z</updated>
+    <link rel="alternate" href="http://127.0.0.1:7300/d/2695ea6d1c4514ea"/>
+    <content type="text">Hearthly Hub by Hearthly: A trustee confirmed it holds its piece, log entry 23, hash c529e56bc5d713abc8b6f8abde6d387635dc7aaf08845c17e3c62bc68330a601</content>
+  </entry>
+  <entry>
+    <title>A trustee confirmed it holds its piece</title>
+    <id>urn:lifeboat:log:22</id>
+    <updated>2026-12-18T04:53:14.646Z</updated>
+    <link rel="alternate" href="http://127.0.0.1:7300/d/2695ea6d1c4514ea"/>
+    <content type="text">Hearthly Hub by Hearthly: A trustee confirmed it holds its piece, log entry 22, hash 985d2307a5ea63b05581e868e49b629799d49c3c630882cd4e47ea3280a48edd</content>
+  </entry>
+  <entry>
+    <title>A trustee confirmed it holds its piece</title>
+    <id>urn:lifeboat:log:21</id>
+    <updated>2026-12-18T04:53:14.591Z</updated>
+    <link rel="alternate" href="http://127.0.0.1:7300/d/2695ea6d1c4514ea"/>
+    <content type="text">Hearthly Hub by Hearthly: A trustee confirmed it holds its piece, log entry 21, hash cd05ca9dc086fd7cb9d47cc390491a9d40a61e0451217a9633a6a61ef90e386f</content>
+  </entry>
+  <entry>
+    <title>A trustee confirmed it holds its piece</title>
+    <id>urn:lifeboat:log:20</id>
+    <updated>2026-12-18T04:53:14.540Z</updated>
+    <link rel="alternate" href="http://127.0.0.1:7300/d/2695ea6d1c4514ea"/>
+    <content type="text">Hearthly Hub by Hearthly: A trustee confirmed it holds its piece, log entry 20, hash 2f7dc5312ab46152458657b6181c064e62f6733986e7f83f4517cd05d62014b7</content>
+  </entry>
+  <entry>
+    <title>Deposited with Lifeboat</title>
+    <id>urn:lifeboat:log:19</id>
+    <updated>2026-12-18T04:53:14.071Z</updated>
+    <link rel="alternate" href="http://127.0.0.1:7300/d/2695ea6d1c4514ea"/>
+    <content type="text">Hearthly Hub by Hearthly: Deposited with Lifeboat, log entry 19, hash f5b8cf30ecfbf8036363fc820d10505c50d14622b4a16baf14ad32d45c52eb1b</content>
+  </entry>
+</feed>
