@@ -9,3 +9,5 @@ trustee-data/
 .DS_Store
 sandbox/
 sandbox.log
+demo-site/.vercel
+demo-site/.env*
