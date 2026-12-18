@@ -23,6 +23,8 @@ const PAGES: [RegExp, string][] = [
   [/^\/devices\/?$/, 'devices.html'],
   [/^\/d\/[0-9a-f]{16}\/?$/, 'device.html'],
   [/^\/trustees\/?$/, 'trustees.html'],
+  [/^\/trustees\/join\/?$/, 'join.html'],
+  [/^\/protect\/?$/, 'protect.html'],
   [/^\/log\/?$/, 'log.html'],
 ];
 

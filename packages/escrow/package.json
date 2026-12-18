@@ -1,12 +1,38 @@
 {
   "name": "@lifeboat/escrow",
   "version": "0.1.0",
+  "description": "Lifeboat escrow server: holds encrypted bundles, runs the countdown clock and the public transparency log, and serves the public pages.",
   "type": "module",
   "license": "MIT",
-  "bin": { "lifeboat-escrow": "dist/main.js" },
+  "bin": {
+    "lifeboat-escrow": "dist/main.js"
+  },
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
-  "files": ["dist", "web"],
-  "engines": { "node": ">=22.13" },
-  "dependencies": { "@lifeboat/core": "0.1.0" }
+  "files": [
+    "dist",
+    "web"
+  ],
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "@lifeboat/core": "0.1.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/martinoyovo/lifeboat.git",
+    "directory": "packages/escrow"
+  },
+  "homepage": "https://github.com/martinoyovo/lifeboat#readme",
+  "keywords": [
+    "lifeboat",
+    "escrow",
+    "right-to-repair",
+    "end-of-life",
+    "shamir"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
 }

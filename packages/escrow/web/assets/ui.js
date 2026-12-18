@@ -11,7 +11,8 @@ export const ic = (name, size = 18, sw = 1.6) =>
 export const logo = (s = 22) =>
   `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="#0d0d0d" stroke-width="4"></circle><circle cx="12" cy="12" r="8" fill="none" stroke="#0f8b8d" stroke-width="4.2" stroke-dasharray="3.2 9.37" transform="rotate(-22 12 12)"></circle></svg>`;
 
-export const DOCS = 'https://github.com/martinoyovo/lifeboat#readme';
+export const DOCS = '/protect';
+export const SOURCE = 'https://github.com/martinoyovo/lifeboat';
 
 const LINKS = [['Devices', '/devices'], ['How it works', '/#how'], ['Trustees', '/trustees'], ['Public log', '/log']];
 
@@ -37,8 +38,8 @@ export function chrome(active) {
     f.innerHTML = `<div class="wrap foot-in">
         <div class="foot-brand"><a href="/" class="brand">${logo()}Lifeboat</a><p>Open escrow for connected devices, so they keep working after the company behind them is gone</p></div>
         ${col('Owners', [['Devices', '/devices'], ['How it works', '/#how'], ['Public log', '/log']])}
-        ${col('Makers', [['Protect a product', DOCS.replace('#readme', '#protect-a-product-vendor')], ['Release plan spec', 'https://github.com/martinoyovo/lifeboat/blob/core-cli/spec/release-plan.md']])}
-        ${col('Trustees', [['All trustees', '/trustees'], ['Run a trustee node', DOCS.replace('#readme', '#run-a-trustee')]])}
+        ${col('Makers', [['Protect a product', '/protect'], ['Release plan spec', `${SOURCE}/blob/main/spec/release-plan.md`]])}
+        ${col('Trustees', [['All trustees', '/trustees'], ['Become a trustee', '/trustees/join']])}
       </div>
       <div class="wrap foot-base"><span>Open source under the MIT licence</span><a href="https://github.com/martinoyovo/lifeboat">Source on GitHub${ic("Arrow", 15)}</a></div>`;
     document.body.append(f);

@@ -8,3 +8,4 @@ escrow-data/
 trustee-data/
 .DS_Store
 sandbox/
+sandbox.log

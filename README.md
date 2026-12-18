@@ -22,9 +22,19 @@ This repository has two things:
 
 Every step is written to a hash-chained transparency log, and the escrow signs its head so mirrors can spot a rewritten history.
 
-## Quick start
+## Install
 
 You need Node.js 22.13 or newer.
+
+```bash
+npm i -g @lifeboat/cli            # makers and owners: the lifeboat command
+npm i -g @lifeboat/trustee        # trustees: the lifeboat-trustee node
+npm i -g @lifeboat/escrow         # running your own escrow
+```
+
+Step-by-step guides are on every escrow's own pages, at `/protect` for makers and `/trustees/join` for trustees.
+
+## Work on it
 
 ```bash
 git clone https://github.com/martinoyovo/lifeboat && cd lifeboat
@@ -32,7 +42,7 @@ npm install && npm run build
 npm test                          # 21 tests, including a full multi-process run
 ```
 
-The commands below use `npx lifeboat`, `npx lifeboat-escrow` and `npx lifeboat-trustee` from inside the repo.
+From inside the repo the commands below also work with `npx` in front, without installing anything.
 
 ### See it in a browser
 
@@ -116,7 +126,7 @@ npx lifeboat log --escrow https://escrow.example.org     # verify the whole log 
 | `@lifeboat/core` | Canonical JSON and Ed25519 signatures, X25519 sealed boxes, Shamir over GF(256), the LBA1 archive and LBE1 streamed encryption, manifest validation, the log chain |
 | `@lifeboat/escrow` | HTTP API, SQLite store, streamed bundle upload and download, trigger and countdown clock, signed log heads, trustee registry |
 | `@lifeboat/trustee` | Custody of sealed shares, encryption at rest, independent evidence checks, manual or automatic release, local admin API, webhooks |
-| `lifeboat-cli` | `init`, `trustees`, `pack`, `deposit`, `heartbeat`, `end-of-life`, `status`, `log`, `rescue` |
+| `@lifeboat/cli` | `init`, `trustees`, `pack`, `deposit`, `heartbeat`, `end-of-life`, `status`, `log`, `rescue` |
 
 Bundles are streamed in 1 MiB chunks, so firmware images and model weights never have to fit in memory. Each chunk’s nonce carries its index and a final-chunk flag, so chunks can’t be reordered, dropped or truncated.
 

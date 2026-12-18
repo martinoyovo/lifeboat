@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Become a trustee, Lifeboat</title>
+<meta name="description" content="Run a small open source node that holds sealed pieces of makers' keys and publishes them when a countdown ends">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/lifeboat.css">
+<script type="module" src="/assets/guide.js" data-page="join"></script>
+</head>
+<body>
+<header id="top" class="wrap top"></header>
+<main class="wrap" style="max-width: 920px">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/trustees">Trustees</a><span aria-hidden="true">/</span><span aria-current="page">Become a trustee</span></nav>
+  <div class="pagehead">
+    <span class="tile lg t-green" data-ic="Users" data-size="22"></span>
+    <h1 class="h2">Become a trustee</h1>
+    <p class="sub" style="font-size: 17px">Libraries, repair groups, law clinics and digital rights groups hold one sealed piece of a maker's key each. Your node never sees what is inside a bundle, and fewer than the threshold of pieces reveal nothing</p>
+  </div>
+
+  <ol class="guide">
+    <li class="gstep">
+      <span class="n">1</span>
+      <div>
+        <h2>Install the node</h2>
+        <p>Any always-on machine with Node.js 22.13 or newer. It needs no open ports, it only talks out to the escrow</p>
+        <div class="cmd"><code>npm i -g @lifeboat/trustee</code><button class="icon-btn" data-copy="npm i -g @lifeboat/trustee" aria-label="Copy command" title="Copy command"><span data-ic="Copy" data-size="17"></span></button></div>
+      </div>
+    </li>
+    <li class="gstep">
+      <span class="n">2</span>
+      <div>
+        <h2>Create your keys</h2>
+        <p>Pick a short id, it's how makers name you in their <code>lifeboat.json</code>. The contact is where makers and the public reach you</p>
+        <div class="cmd"><code>lifeboat-trustee init --id your-group --name "Your group" --contact keys@example.org</code><button class="icon-btn" data-copy='lifeboat-trustee init --id your-group --name "Your group" --contact keys@example.org' aria-label="Copy command" title="Copy command"><span data-ic="Copy" data-size="17"></span></button></div>
+      </div>
+    </li>
+    <li class="gstep">
+      <span class="n">3</span>
+      <div>
+        <h2>Start watching</h2>
+        <p>Registers you with this escrow, picks up your sealed pieces, confirms custody and checks for releases. Manual mode waits for a person to approve before anything is published</p>
+        <div class="cmd"><code data-tpl>lifeboat-trustee serve --escrow {ESCROW} --mode manual</code><button class="icon-btn" data-copy-tpl aria-label="Copy command" title="Copy command"><span data-ic="Copy" data-size="17"></span></button></div>
+        <p class="small" style="margin-top: 10px">Add <code>--webhook &lt;url&gt;</code> to get an event when something needs you</p>
+      </div>
+    </li>
+    <li class="gstep">
+      <span class="n">4</span>
+      <div>
+        <h2>Approve a release</h2>
+        <p>When a countdown ends your node checks the public evidence on its own: the signed log, the full countdown and the maker's silence. Then you approve and it publishes your piece</p>
+        <div class="cmd"><code>lifeboat-trustee status</code><button class="icon-btn" data-copy="lifeboat-trustee status" aria-label="Copy command" title="Copy command"><span data-ic="Copy" data-size="17"></span></button></div>
+        <div class="cmd" style="margin-top: 10px"><code>lifeboat-trustee approve &lt;deposit&gt;</code><button class="icon-btn" data-copy="lifeboat-trustee approve <deposit>" aria-label="Copy command" title="Copy command"><span data-ic="Copy" data-size="17"></span></button></div>
+      </div>
+    </li>
+  </ol>
+
+  <section class="card" style="margin-top: 40px; gap: 10px">
+    <h2 style="font-size: 20px; letter-spacing: -.02em">Back up your data folder</h2>
+    <p class="sub">Your keys and the pieces you hold live in <code>./trustee-data</code>, encrypted at rest. Losing it loses your pieces, so back it up somewhere only your group can reach</p>
+  </section>
+  <section id="trust"></section>
+</main>
+</body>
+</html>

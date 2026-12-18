@@ -6,7 +6,32 @@
   "license": "MIT",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
-  "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
-  "files": ["dist"],
-  "engines": { "node": ">=22.13" }
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.13"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/martinoyovo/lifeboat.git",
+    "directory": "packages/core"
+  },
+  "homepage": "https://github.com/martinoyovo/lifeboat#readme",
+  "keywords": [
+    "lifeboat",
+    "escrow",
+    "right-to-repair",
+    "end-of-life",
+    "shamir"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
 }

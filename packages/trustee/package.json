@@ -1,12 +1,37 @@
 {
   "name": "@lifeboat/trustee",
   "version": "0.1.0",
+  "description": "Lifeboat trustee node: holds sealed key shares, checks the public evidence and publishes its share when a countdown ends.",
   "type": "module",
   "license": "MIT",
-  "bin": { "lifeboat-trustee": "dist/main.js" },
+  "bin": {
+    "lifeboat-trustee": "dist/main.js"
+  },
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
-  "files": ["dist"],
-  "engines": { "node": ">=22.13" },
-  "dependencies": { "@lifeboat/core": "0.1.0" }
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "@lifeboat/core": "0.1.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/martinoyovo/lifeboat.git",
+    "directory": "packages/trustee"
+  },
+  "homepage": "https://github.com/martinoyovo/lifeboat#readme",
+  "keywords": [
+    "lifeboat",
+    "escrow",
+    "right-to-repair",
+    "end-of-life",
+    "shamir"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
 }

@@ -93,7 +93,7 @@ function panel() {
       <div class="panel-foot"><span>Released ${esc(dateTime(d.released_at))}</span><span>${d.threshold_met ? 'Anyone can rebuild the key now' : 'The rescue works as soon as enough are out'}</span></div>
       ${d.threshold_met ? `<div id="rescue" style="margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line)">
         <div style="font-size: 17px; font-weight: 600; letter-spacing: -.01em">Rescue it yourself</div>
-        <p class="small" style="margin: 4px 0 0">Rebuilds the key from the published pieces, decrypts the bundle and checks every file against the maker's signed manifest, get the CLI on <a href="https://github.com/martinoyovo/lifeboat">GitHub</a></p>
+        <p class="small" style="margin: 4px 0 0">Rebuilds the key from the published pieces, decrypts the bundle and checks every file against the maker's signed manifest. Install the command once with <code>npm i -g @lifeboat/cli</code>, then run</p>
         <div class="cmd"><code>lifeboat rescue ${esc(d.id)} --escrow ${esc(origin)}</code><button class="icon-btn" data-copy="lifeboat rescue ${esc(d.id)} --escrow ${esc(origin)}" aria-label="Copy command" title="Copy command">${ic('Copy', 17)}</button></div>
       </div>` : ''}
     </section>`;
